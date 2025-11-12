@@ -1,0 +1,36 @@
+/* stil general elegant */
+html, body {
+  scroll-behavior: smooth;
+}
+.glass {
+  backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.45);
+  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.1);
+  transition: all 0.3s ease;
+}
+.dark .glass {
+  background: rgba(30, 30, 30, 0.55);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+.glass:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 40px rgba(31, 38, 135, 0.2);
+}
+.card {
+  border-radius: 1rem;
+  overflow: hidden;
+  position: relative;
+  animation: fadeIn 0.4s ease-in-out;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+/* efecte pentru dark/light */
+body.dark {
+  background: radial-gradient(circle at top left, #0f172a, #111827);
+  color: #f8fafc;
+}
+.prose :where(h1,h2,h3,h4) {
+  font-weight: 800;
+}

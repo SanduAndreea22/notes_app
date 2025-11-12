@@ -1,0 +1,13 @@
+{% extends 'notes/base.html' %}
+{% block content %}
+<div class="max-w-md mx-auto glass dark:glass-dark rounded-2xl p-6 space-y-4 shadow-lg">
+  <h2 class="text-2xl font-bold">Autentificare</h2>
+  {% if error %}<div class="text-sm text-rose-600">{{ error }}</div>{% endif %}
+  <form method="post" class="space-y-3">{% csrf_token %}
+    <input name="username" placeholder="Username" class="w-full rounded-xl px-3 py-2 bg-white/70 dark:bg-slate-800/70" required>
+    <input name="password" type="password" placeholder="Parolă" class="w-full rounded-xl px-3 py-2 bg-white/70 dark:bg-slate-800/70" required>
+    <button class="w-full rounded-xl px-3 py-2 bg-indigo-600 text-white font-semibold hover:bg-indigo-700">Intră</button>
+  </form>
+  <div class="text-sm opacity-80 text-center">Nu ai cont? <a class="underline" href="{% url 'notes:register' %}">Înregistrează-te</a></div>
+</div>
+{% endblock %}

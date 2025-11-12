@@ -1,0 +1,26 @@
+# --- Django general ---
+*.pyc
+__pycache__/
+db.sqlite3
+/staticfiles/
+*.log
+.env
+.env.*
+
+# --- Virtual environments ---
+.venv/
+venv/
+env/
+
+# --- OS / IDE files ---
+.vscode/
+.idea/
+.DS_Store
+
+# --- Python build ---
+*.egg-info/
+dist/
+build/
+
+# --- Media uploads (if any) ---
+/media/

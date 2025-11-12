@@ -1,0 +1,68 @@
+{% extends 'notes/base.html' %}
+{% block content %}
+<div class="grid md:grid-cols-2 gap-6"
+     x-data="{ content: '{{ form.instance.content|escapejs }}' }">
+
+  <!-- 📝 Formularul -->
+  <div class="glass dark:glass-dark rounded-2xl p-6 space-y-4">
+    <form method="post" class="space-y-4">
+      {% csrf_token %}
+      <div>
+        <label class="text-sm font-semibold">Titlu</label>
+        {{ form.title }}
+      </div>
+      <div>
+        <label class="text-sm font-semibold">Conținut (Markdown)</label>
+        <textarea name="content"
+                  x-model="content"
+                  rows="10"
+                  class="w-full rounded-xl px-3 py-2 border border-gray-300 focus:ring-2 focus:ring-indigo-400">{{ form.instance.content }}</textarea>
+      </div>
+      <div>
+        <label class="text-sm font-semibold">Tag-uri</label>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-sm">
+          {% for tag in form.tags.field.queryset %}
+            <label class="flex items-center gap-2 px-2 py-1 rounded-lg border border-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 transition">
+              <input type="checkbox" name="tags" value="{{ tag.id }}"
+                     {% if tag in form.instance.tags.all %}checked{% endif %}
+                     class="accent-indigo-600 scale-110">
+              <span class="px-2 py-0.5 rounded-full text-xs border"
+                    style="background: {{ tag.color }};">#{{ tag.name }}</span>
+            </label>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="text-sm font-semibold">Culoare card</label>
+          {{ form.color }}
+        </div>
+        <div class="flex items-center gap-2 mt-6">
+          {{ form.is_pinned }} <span>Pin</span>
+        </div>
+      </div>
+
+      <div class="flex gap-2">
+        <button class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold shadow-md">
+          Salvează
+        </button>
+        <a href="{% url 'notes:index' %}"
+           class="px-4 py-2 rounded-xl bg-black/70 text-white hover:bg-black/90 font-semibold">
+          Renunță
+        </a>
+      </div>
+    </form>
+  </div>
+
+  <!-- 👀 Previzualizare live -->
+  <div class="glass dark:glass-dark rounded-2xl p-6 overflow-y-auto">
+    <h3 class="text-lg font-bold mb-2">Previzualizare</h3>
+    <div class="prose max-w-none prose-slate dark:prose-invert text-sm"
+         x-html="marked.parse(content)"></div>
+  </div>
+</div>
+
+<!-- Script Markdown -->
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+{% endblock %}

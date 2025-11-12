@@ -1,0 +1,83 @@
+<!doctype html>
+{% load static %}
+<html lang="ro"
+      class="h-full"
+      x-data="{dark: localStorage.theme==='dark',
+               toggle(){ this.dark = !this.dark;
+                         localStorage.theme = this.dark ? 'dark' : 'light' }}"
+      :class="{ 'dark': dark }">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>✨ Luxury Notes</title>
+
+  <!-- Tailwind & Alpine -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+
+  <!-- Stilul personalizat -->
+  <link rel="stylesheet" href="{% static 'notes/extra.css' %}">
+
+  <!-- Gradient + Glass -->
+  <style>
+    .glass {
+      backdrop-filter: blur(12px);
+      background: rgba(255,255,255,.45);
+      box-shadow: 0 8px 32px rgba(31,38,135,0.1);
+      transition: all .3s ease;
+    }
+    .dark .glass {
+      background: rgba(30,30,30,.55);
+      box-shadow: 0 8px 32px rgba(0,0,0,.5);
+    }
+    .glass:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 40px rgba(31,38,135,0.2);
+    }
+    .theme-gradient {
+      background: linear-gradient(135deg, #fce7f3, #e0e7ff, #fff7ed);
+    }
+    .dark .theme-gradient {
+      background: linear-gradient(135deg, #0f172a, #1e1b4b, #312e81);
+    }
+  </style>
+</head>
+
+<body class="h-full theme-gradient text-slate-800 dark:text-slate-100 min-h-screen">
+  <div class="max-w-6xl mx-auto p-6 space-y-6">
+
+    <!-- 🔹 HEADER -->
+    <header class="flex items-center justify-between">
+      <h1 class="text-3xl font-extrabold tracking-tight drop-shadow-sm">✨ Luxury Notes</h1>
+      <div class="flex items-center gap-2">
+        {% if request.user.is_authenticated %}
+          <span class="px-3 py-2 rounded-xl text-sm glass dark:glass-dark shadow">👤 {{ request.user.username }}</span>
+
+          <a href="{% url 'notes:index' %}" class="px-3 py-2 rounded-xl text-sm font-medium glass dark:glass-dark shadow hover:scale-105 transition">Notițe</a>
+          <a href="{% url 'notes:tags' %}" class="px-3 py-2 rounded-xl text-sm font-medium glass dark:glass-dark shadow hover:scale-105 transition">Tag-uri</a>
+          <a href="{% url 'notes:logout' %}" class="px-3 py-2 rounded-xl text-sm font-medium glass dark:glass-dark shadow hover:scale-105 transition">Logout</a>
+
+        {% else %}
+          <a href="{% url 'notes:login' %}" class="px-3 py-2 rounded-xl text-sm font-medium glass dark:glass-dark shadow hover:scale-105 transition">Login</a>
+          <a href="{% url 'notes:register' %}" class="px-3 py-2 rounded-xl text-sm font-medium glass dark:glass-dark shadow hover:scale-105 transition">Înregistrare</a>
+        {% endif %}
+
+        <!-- Buton dark/light -->
+        <button @click="toggle()"
+                class="px-3 py-2 rounded-xl text-sm font-medium glass dark:glass-dark shadow hover:scale-105 transition"
+                title="Comută tema">🌓</button>
+      </div>
+    </header>
+
+    <!-- 🔸 CONȚINUT PAGINĂ -->
+    {% block content %}{% endblock %}
+
+    <!-- 🔹 FOOTER -->
+    <footer class="text-xs text-slate-500/80 pt-6 text-center border-t border-white/20 mt-6">
+      &copy; {{ now|date:'Y' }} Luxury Notes — creat cu 💖 în Django
+    </footer>
+
+  </div>
+</body>
+</html>
